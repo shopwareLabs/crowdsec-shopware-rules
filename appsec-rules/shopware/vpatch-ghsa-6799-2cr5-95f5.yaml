@@ -1,0 +1,55 @@
+name: shopware/vpatch-ghsa-6799-2cr5-95f5
+description: Shopware Twig controller and fragment rendering in stored templates
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api(?:/|$)
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^(?:POST|PATCH|PUT)$
+  - zones:
+    - BODY_ARGS
+    transform:
+    - lowercase
+    match:
+      type: regex
+      value: (?s)\{[{%](?:.*?(?:\bcontroller\s*\(\s*['\x22]|\bfragment_uri\s*\(|/_fragment\b)|(?:[^{}%'\x22]|'(?:[^'\\]|\\.)*'|\x22(?:[^\x22\\]|\\.)*\x22|\{(?:[^{}]|\{[^{}]*\})*\}|%[^}])*?%?(?:'(?:[^'\\]|\\.)*?|\x22(?:[^\x22\\]|\\.)*?|\{(?:[^{}]|\{[^{}]*\})*?(?:\{[^{}]*?(?:\{[^{}]*?)?)?)?\bcontroller\s*\()
+# JSON:API bodies are not parsed into fields by crowdsecurity/base-config.
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/(?:.*/)?(?:mail-template|mail-header-footer|seo-url-template|product-export)[a-z-]*(?:/|$)
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^(?:POST|PATCH|PUT)$
+  - zones:
+    - HEADERS
+    variables:
+    - Content-Type
+    transform:
+    - lowercase
+    match:
+      type: regex
+      value: ^\s*application/vnd\.api\+json
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware Twig controller and fragment rendering in stored templates

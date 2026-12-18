@@ -1,0 +1,42 @@
+[
+  {
+    "name": "external-link",
+    "method": "POST",
+    "uri": "/api/_action/media/external-link",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"url\":\"https://example.org/image.png\"}",
+    "blocked": true
+  },
+  {
+    "name": "thumbnails",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/external-thumbnails",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"thumbnails\":[]}",
+    "blocked": true
+  },
+  {
+    "name": "remove-thumbnails",
+    "method": "DELETE",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/external-thumbnails",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"url\":\"https://example.org/image.png\"}",
+    "blocked": false
+  }
+]

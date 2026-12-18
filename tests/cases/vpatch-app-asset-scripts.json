@@ -1,0 +1,210 @@
+[
+  {
+    "name": "php-in-app-bundle",
+    "method": "GET",
+    "uri": "/bundles/myapp/app_code.php",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "php-uppercase",
+    "method": "GET",
+    "uri": "/bundles/myapp/static/Shell.PHP",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "php-not-last-extension",
+    "method": "GET",
+    "uri": "/bundles/myapp/image.php.jpg",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "phtml-in-theme",
+    "method": "GET",
+    "uri": "/theme/0123456789abcdef/assets/x.phtml",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "phar",
+    "method": "GET",
+    "uri": "/bundles/myapp/x.phar",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "htaccess",
+    "method": "GET",
+    "uri": "/bundles/myapp/.htaccess",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "user-ini",
+    "method": "GET",
+    "uri": "/bundles/myapp/sub/.user.ini",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "web-config",
+    "method": "GET",
+    "uri": "/bundles/myapp/web.config",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "encoded-php",
+    "method": "GET",
+    "uri": "/bundles/myapp/a.%70hp",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "path-traversal-normalized",
+    "method": "GET",
+    "uri": "/bundles/myapp/../myapp/x.php5",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "post-php",
+    "method": "POST",
+    "uri": "/bundles/myapp/x.php",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "php-path-info",
+    "method": "GET",
+    "uri": "/bundles/myapp/evil.php/x.css",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "php-path-info-trailing-slash",
+    "method": "GET",
+    "uri": "/bundles/myapp/evil.php/",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "perl-path-info",
+    "method": "GET",
+    "uri": "/bundles/myapp/run.pl/x.js",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "jspx",
+    "method": "GET",
+    "uri": "/bundles/myapp/a.jspx",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "cshtml",
+    "method": "GET",
+    "uri": "/theme/0123456789abcdef/a.cshtml",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "javascript",
+    "method": "GET",
+    "uri": "/bundles/myapp/storefront/js/app.js",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "css-with-query",
+    "method": "GET",
+    "uri": "/theme/0123456789abcdef/css/all.css?1700000000",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "font",
+    "method": "GET",
+    "uri": "/bundles/storefront/assets/font/inter.woff2",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "image-named-photo",
+    "method": "GET",
+    "uri": "/bundles/myapp/photography.jpg",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "php-outside-bundles",
+    "method": "GET",
+    "uri": "/index.php",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "html-known-gap",
+    "method": "GET",
+    "uri": "/bundles/myapp/page.html",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "locale-pl-min-js",
+    "method": "GET",
+    "uri": "/bundles/myplugin/js/bootstrap-datepicker.pl.min.js",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "locale-sh-json",
+    "method": "GET",
+    "uri": "/bundles/myplugin/i18n/messages.sh.json",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "highlighter-py-js",
+    "method": "GET",
+    "uri": "/theme/0123456789abcdef/js/prism.py.js",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "script-inner-extension-known-gap",
+    "method": "GET",
+    "uri": "/bundles/myapp/run.pl.txt",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  }
+]

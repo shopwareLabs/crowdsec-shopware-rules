@@ -1,0 +1,24 @@
+name: shopware/vpatch-ghsa-h2x3-h9qr-cf82
+description: Shopware subscription mutation via GET
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/(?:store-api/subscription|account/subscription)/[^/]+/(?:activate|pause|cancel)/?$
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^(?:GET|HEAD)$
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware subscription mutation via GET

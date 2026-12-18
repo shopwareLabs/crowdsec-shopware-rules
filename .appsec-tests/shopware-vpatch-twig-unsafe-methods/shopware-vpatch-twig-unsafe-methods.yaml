@@ -1,0 +1,444 @@
+id: shopware-vpatch-twig-unsafe-methods
+info:
+  name: 'Shopware regression: vpatch-twig-unsafe-methods'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11) && http(12) && http(13) && http(14) && http(15) && http(16) && http(17) && http(18)
+  && http(19) && http(20) && http(21) && http(22) && http(23) && http(24) && http(25) && http(26) && http(27)
+  && http(28) && http(29) && http(30) && http(31)
+http:
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{{ context.__construct() }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{{ f.__INVOKE('id') }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentPlain":"{% set c = x.fromCallable('system') %}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{% do items.getIterator().uasort('system') %}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{{ u(s).replaceMatches('/x/', ['system']) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{{ context.withPermissions({}) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{{ obj['__construct']() }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{{ attribute(obj, '__construct', ['x']) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"mail_template","payload":[{"contentHtml":"{{ it.unserialize(data) }}"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: 1}.x ~ fn.call(ctx) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ obj.__destruct }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{% set m = 'fromCallable' %}{{ attribute(c, m, ['system']) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ attribute(foo(c), 'fromCallable', ['system']) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data": {"attributes": {"contentHtml": "{{ obj.__construct('x') }}"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/sales-channel/0123456789abcdef0123456789abcdef/product-exports/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data": {"attributes": {"bodyTemplate": "{{ x.__construct() }}"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: {b: 1}}.a ~ fn.call(ctx) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ '}}' ~ \"%}\" ~ fn.call(ctx) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ 'a\\'}}' ~ fn.bind(ctx) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ \"#{fn.call(ctx)}\" }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: fn.bind(ctx)}.a }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: {b: \"#{fn.call(ctx)}\"}}.a }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{% for item in order.lineItems|sort((a, b) => a.label <=> b.label) %}{{ item.label }}{% endfor %}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/cms-slot/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"config":{"content":{"value":"<script>fn.call(this)</script>"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /store-api/account/register HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"firstName":"{{ x.__construct() }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{{ attribute(obj, '_' ~ '_construct') }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/cms-slot/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"config": {"content": {"value": "<p>Hello {{ customer.firstName }}</p><script>Array.prototype.slice.call(document.querySelectorAll('a')).forEach(function(a){a.onclick=fn.bind(this)})</script>"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data": {"attributes": {"name": "x"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: {b: {c: 1}}}.a ~ fn.call(ctx) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"description": "<p>{{ {a: 1}|length }}</p><script>cb.call(this)</script>"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/cms-slot/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "<a href=\"{{ url('frontend.home.page') }}\">{{ \"home\"|trans }}</a><script>$('a').each(function(){ cb.call(this, \"x\") })</script>"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

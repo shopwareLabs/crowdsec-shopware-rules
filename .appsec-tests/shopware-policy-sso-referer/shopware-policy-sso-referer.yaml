@@ -1,0 +1,52 @@
+id: shopware-policy-sso-referer
+info:
+  name: 'Shopware regression: policy-sso-referer'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3)
+http:
+- raw:
+  - |+
+    GET /api/oauth/sso/auth HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    Referer: https://attacker.invalid/
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /api/oauth/sso/auth HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    Referer: https://attacker.invalid/
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

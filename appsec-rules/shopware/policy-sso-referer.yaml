@@ -1,0 +1,26 @@
+name: shopware/policy-sso-referer
+description: Shopware restrict SSO requests carrying Referer
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/oauth/sso/auth/?$
+  - zones:
+    - HEADERS_NAMES
+    transform:
+    - lowercase
+    match:
+      type: equals
+      value: referer
+labels:
+  type: exploit
+  service: http
+  confidence: 1
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware restrict SSO requests carrying Referer

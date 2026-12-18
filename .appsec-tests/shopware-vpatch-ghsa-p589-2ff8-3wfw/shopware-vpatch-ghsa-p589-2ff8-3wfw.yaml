@@ -1,0 +1,78 @@
+id: shopware-vpatch-ghsa-p589-2ff8-3wfw
+info:
+  name: 'Shopware regression: vpatch-ghsa-p589-2ff8-3wfw'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5)
+http:
+- raw:
+  - |+
+    POST /api/_action/clone/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    POST /api/_action/clone/integration/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    POST /api/_action/clone/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    POST /api/_action/clone/%75ser/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

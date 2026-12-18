@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/policy-admin-identity-writes.yaml
+nuclei_template: shopware-policy-admin-identity-writes.yaml

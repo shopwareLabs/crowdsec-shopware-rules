@@ -1,0 +1,26 @@
+name: shopware/vpatch-ghsa-qqj6-2rqf-c3fh
+description: Shopware PHP object injection through custom flow triggers
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/_action/trigger-event/[^/]+/?$
+  - zones:
+    - BODY_ARGS
+    variables:
+    - /^(?:json\.|\s*)message$/
+    match:
+      type: regex
+      value: (?s)^(?:[OC]:\+?[0-9]+:|a:\+?[0-9]+:\{.*[;{][OC]:\+?[0-9]+:)
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware PHP object injection through custom flow triggers

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "extension-write",
+    "method": "PATCH",
+    "uri": "/api/media/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"fileExtension\":\"php\"}",
+    "blocked": true
+  },
+  {
+    "name": "allowed-extension-also-blocked",
+    "method": "PATCH",
+    "uri": "/api/media/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"fileExtension\":\"png\"}",
+    "blocked": true
+  },
+  {
+    "name": "metadata-write",
+    "method": "PATCH",
+    "uri": "/api/media/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"alt\":\"Product\"}",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "PATCH",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"fileExtension\":\"php\"}",
+    "blocked": false
+  }
+]

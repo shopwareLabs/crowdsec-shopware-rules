@@ -1,0 +1,52 @@
+[
+  {
+    "name": "nested-reviews",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"associations\":{\"children\":{\"associations\":{\"productReviews\":{\"limit\":10}}}}}",
+    "blocked": true
+  },
+  {
+    "name": "query-reviews",
+    "method": "GET",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews?associations[children][associations][productReviews][limit]=10",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "products",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"associations\":{\"children\":{\"limit\":10}}}",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"associations\":{\"children\":{\"associations\":{\"productReviews\":{\"limit\":10}}}}}",
+    "blocked": false
+  },
+  {
+    "name": "empty-association-known-gap",
+    "method": "POST",
+    "uri": "/store-api/product",
+    "body": "{\"associations\": {\"children\": {\"associations\": {\"productReviews\": {}}}}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": false
+  }
+]

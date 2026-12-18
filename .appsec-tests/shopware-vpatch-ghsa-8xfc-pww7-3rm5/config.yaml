@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/vpatch-ghsa-8xfc-pww7-3rm5.yaml
+nuclei_template: shopware-vpatch-ghsa-8xfc-pww7-3rm5.yaml

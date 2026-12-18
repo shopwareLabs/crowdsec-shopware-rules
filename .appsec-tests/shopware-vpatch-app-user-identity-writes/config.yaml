@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/vpatch-app-user-identity-writes.yaml
+nuclei_template: shopware-vpatch-app-user-identity-writes.yaml

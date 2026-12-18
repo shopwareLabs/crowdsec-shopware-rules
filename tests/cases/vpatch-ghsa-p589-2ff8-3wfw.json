@@ -1,0 +1,52 @@
+[
+  {
+    "name": "user",
+    "method": "POST",
+    "uri": "/api/_action/clone/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "integration",
+    "method": "POST",
+    "uri": "/api/_action/clone/integration/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "product",
+    "method": "POST",
+    "uri": "/api/_action/clone/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "encoded-path",
+    "method": "POST",
+    "uri": "/api/_action/clone/%75ser/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": false
+  }
+]

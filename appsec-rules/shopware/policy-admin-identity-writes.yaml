@@ -1,0 +1,24 @@
+name: shopware/policy-admin-identity-writes
+description: Shopware disable direct admin identity writes
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/(?:user|user-access-key|integration)(?:/[^/]+)?/?$
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^(?:POST|PATCH|PUT|DELETE)$
+labels:
+  type: exploit
+  service: http
+  confidence: 1
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware disable direct admin identity writes

@@ -1,0 +1,21 @@
+# Requires crowdsecurity/base-config via crowdsecurity/appsec-default.
+# Narrow request mitigations, NOT complete coverage of the listed advisories.
+name: shopware/targeted
+default_remediation: ban
+inband_rules:
+- shopware/vpatch-app-asset-scripts
+- shopware/vpatch-app-user-identity-writes
+- shopware/vpatch-ghsa-2qxr-vvj4-5934
+- shopware/vpatch-ghsa-6799-2cr5-95f5
+- shopware/vpatch-ghsa-8xfc-pww7-3rm5
+- shopware/vpatch-ghsa-fmvh-847r-3hmq
+- shopware/vpatch-ghsa-h2x3-h9qr-cf82
+- shopware/vpatch-ghsa-p37c-pm9p-7vm5
+- shopware/vpatch-ghsa-p589-2ff8-3wfw
+- shopware/vpatch-ghsa-qqj6-2rqf-c3fh
+- shopware/vpatch-ghsa-r73g-j67f-wc4x
+- shopware/vpatch-mcp-bundle-route
+- shopware/vpatch-proxy-checkout-permissions
+- shopware/vpatch-store-api-uri
+- shopware/vpatch-twig-unsafe-methods
+- shopware/vpatch-user-access-key-owner

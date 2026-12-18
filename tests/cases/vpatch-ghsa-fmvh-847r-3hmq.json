@@ -1,0 +1,42 @@
+[
+  {
+    "name": "ambiguous-filter-field",
+    "method": "POST",
+    "uri": "/store-api/product-listing/test",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"filter\":[{\"type\":\"equals\",\"field\":\"product.customextensions.foo\",\"value\":\"x\"}]}",
+    "blocked": true
+  },
+  {
+    "name": "valid-extension-segment",
+    "method": "POST",
+    "uri": "/store-api/product-listing/test",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"filter\":[{\"type\":\"equals\",\"field\":\"product.extensions.foo\",\"value\":\"x\"}]}",
+    "blocked": false
+  },
+  {
+    "name": "ordinary-field",
+    "method": "POST",
+    "uri": "/api/search/product",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"sort\":[{\"field\":\"product.name\",\"order\":\"ASC\"}]}",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"field\":\"product.customextensions.foo\"}",
+    "blocked": false
+  }
+]

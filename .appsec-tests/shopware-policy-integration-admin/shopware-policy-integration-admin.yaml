@@ -1,0 +1,103 @@
+id: shopware-policy-integration-admin
+info:
+  name: 'Shopware regression: policy-integration-admin'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7)
+http:
+- raw:
+  - |
+    POST /api/integration HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"admin":true}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/integration HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"firstName":"Alice"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"admin":true}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"admin":true}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/integration HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    admin=1
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/integration HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"admin": []}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - "POST /api/integration HTTP/1.1\nHost: {{Hostname}}\nContent-Type: multipart/form-data; boundary=testboundary\n\
+    \n--testboundary\r\nContent-Disposition: form-data; name=\"admin\"\r\n\r\n1\r\n--testboundary--\r\n\
+    \n"
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403

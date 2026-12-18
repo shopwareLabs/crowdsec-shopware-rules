@@ -1,0 +1,112 @@
+[
+  {
+    "name": "nested-user",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"avatarMedia\":{\"id\":\"abc\",\"user\":{\"admin\":true}}}",
+    "blocked": true
+  },
+  {
+    "name": "other-media-field",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"avatarMedia\":{\"fileName\":\"changed\"}}",
+    "blocked": true
+  },
+  {
+    "name": "id-reference",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"avatarMedia\":{\"id\":\"abc\"}}",
+    "blocked": false
+  },
+  {
+    "name": "profile-name",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"firstName\":\"Alice\"}",
+    "blocked": false
+  },
+  {
+    "name": "escaped-key",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"avatar\\u004dedia\":{\"user\":{\"admin\":true}}}",
+    "blocked": true
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "PATCH",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"avatarMedia\":{\"id\":\"abc\",\"user\":{\"admin\":true}}}",
+    "blocked": false
+  },
+  {
+    "name": "field-i",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "body": "{\"avatarMedia\": {\"i\": \"x\"}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  },
+  {
+    "name": "field-id-prefix",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "body": "{\"avatarMedia\": {\"identity\": \"x\"}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  },
+  {
+    "name": "nested-id",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "body": "{\"avatarMedia\": {\"id\": {\"admin\": true}}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  },
+  {
+    "name": "empty-object-known-gap",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "body": "{\"avatarMedia\": {\"user\": {}}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": false
+  },
+  {
+    "name": "scalar-known-gap",
+    "method": "PATCH",
+    "uri": "/api/_info/me",
+    "body": "{\"avatarMedia\": \"invalid\"}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": false
+  }
+]

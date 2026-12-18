@@ -1,0 +1,76 @@
+id: shopware-policy-admin-identity-writes
+info:
+  name: 'Shopware regression: policy-admin-identity-writes'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5)
+http:
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"firstName":"Alice"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/user-access-key HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"userId":"0123456789abcdef0123456789abcdef"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    DELETE /api/integration/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"name":"Example"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

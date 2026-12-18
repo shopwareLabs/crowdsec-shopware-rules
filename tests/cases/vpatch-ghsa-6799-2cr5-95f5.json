@@ -1,0 +1,180 @@
+[
+  {
+    "name": "mail-template-controller",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"<p>{{ render(controller('Shopware\\\\\\\\Core\\\\\\\\Framework\\\\\\\\Api\\\\\\\\Controller\\\\\\\\InfoController::config')) }}</p>\"}",
+    "blocked": true
+  },
+  {
+    "name": "render-esi-controller-spaced",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentPlain\":\"{{ render_esi( CONTROLLER ('App::run') ) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "fragment-uri",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{% set u = fragment_uri(x) %}\"}",
+    "blocked": true
+  },
+  {
+    "name": "fragment-url",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"mail_template\",\"payload\":[{\"contentHtml\":\"{{ render('/_fragment?_path=_controller%3Dphpinfo') }}\"}]}]",
+    "blocked": true
+  },
+  {
+    "name": "controller-variable-argument",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{% set c = 'App::run' %}{{ render(controller(c)) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "json-api-mail-template",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\": {\"attributes\": {\"contentHtml\": \"{{ render(controller('A::b')) }}\"}}}",
+    "blocked": true
+  },
+  {
+    "name": "variable-argument-after-nested-hash",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: {b: 1}}.a ~ render(controller(c)) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "variable-argument-after-string-with-tag-end",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ '}}' ~ render(controller(c)) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "variable-argument-in-string-interpolation",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ \\\"#{render(controller(c))}\\\" }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "variable-argument-in-hash-value",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: render(controller(c))}.a }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "plain-template",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"<p>Hello {{ customer.firstName }}, see {{ url('frontend.account.home.page') }}</p>\"}",
+    "blocked": false
+  },
+  {
+    "name": "controller-word-without-twig",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"description\":\"Game controller (wireless)\"}",
+    "blocked": false
+  },
+  {
+    "name": "read-request",
+    "method": "GET",
+    "uri": "/api/mail-template",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "storefront-scope",
+    "method": "POST",
+    "uri": "/account/profile",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "firstName=%7B%7Bcontroller(x)%7D%7D",
+    "blocked": false
+  },
+  {
+    "name": "privacy-text-after-twig-variable",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"Dear {{ customer.firstName }}, your data is processed by the Controller (Art. 4 GDPR).\"}",
+    "blocked": false
+  },
+  {
+    "name": "json-api-other-entity",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\": {\"attributes\": {\"name\": \"x\"}}}",
+    "blocked": false
+  },
+  {
+    "name": "variable-argument-after-deep-hash-known-gap",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: {b: {c: 1}}}.a ~ render(controller(c)) }}\"}",
+    "blocked": false
+  },
+  {
+    "name": "privacy-text-after-twig-string",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ 'Hello'|trans }} {{ {a: 1}|length }} it's processed by the 'Controller' (see: Controller (Art. 4))\"}",
+    "blocked": false
+  }
+]

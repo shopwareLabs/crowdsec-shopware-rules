@@ -1,0 +1,142 @@
+[
+  {
+    "name": "sql-comment-marker",
+    "method": "POST",
+    "uri": "/api/search/product",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"aggregations\":[{\"name\":\"prices--comment\",\"type\":\"sum\",\"field\":\"price\"}]}",
+    "blocked": true
+  },
+  {
+    "name": "quote-and-semicolon",
+    "method": "POST",
+    "uri": "/api/search/product",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"aggregations\":[{\"name\":\"prices';\",\"type\":\"sum\",\"field\":\"price\"}]}",
+    "blocked": true
+  },
+  {
+    "name": "backtick",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"aggregations\":[{\"name\":\"bad`alias\"}]}",
+    "blocked": true
+  },
+  {
+    "name": "escaped-json",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"aggregations\":[{\"name\":\"bad\\u003fname\"}]}",
+    "blocked": true
+  },
+  {
+    "name": "range-key",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"aggregations\":[{\"name\":\"price\",\"ranges\":[{\"key\":\"bad:key\"}]}]}",
+    "blocked": true
+  },
+  {
+    "name": "valid-range",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"aggregations\":[{\"name\":\"price\",\"ranges\":[{\"key\":\"0-100\"}]}]}",
+    "blocked": false
+  },
+  {
+    "name": "normal-search",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"search\":\"why?\"}",
+    "blocked": false
+  },
+  {
+    "name": "form-range",
+    "method": "POST",
+    "uri": "/store-api/product/0123456789abcdef0123456789abcdef/reviews",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "aggregations[0][ranges][0][key]=bad%3Fkey",
+    "blocked": true
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"aggregations\":[{\"name\":\"bad`alias\"}]}",
+    "blocked": false
+  },
+  {
+    "name": "nested-association-aggregation",
+    "method": "POST",
+    "uri": "/store-api/product",
+    "body": "{\"associations\": {\"children\": {\"aggregations\": [{\"name\": \"bad\\nname\"}]}}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  },
+  {
+    "name": "empty-criteria",
+    "method": "POST",
+    "uri": "/store-api/product",
+    "body": "{}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": false
+  },
+  {
+    "name": "form-name",
+    "method": "POST",
+    "uri": "/store-api/product",
+    "body": "aggregations[0][name]=bad%00name",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "blocked": true
+  },
+  {
+    "name": "json-control-key",
+    "method": "POST",
+    "uri": "/store-api/product",
+    "body": "{\"aggregat\\u0069ons\":[{\"name\":\"bad\\u000aname\"}]}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  },
+  {
+    "name": "utf8-name",
+    "method": "POST",
+    "uri": "/store-api/product",
+    "body": "{\"aggregations\": [{\"name\": \"Gr\\u00f6\\u00dfe-\\u5c3a\\u5bf8\"}]}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": false
+  }
+]

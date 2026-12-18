@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/policy-media-external-links.yaml
+nuclei_template: shopware-policy-media-external-links.yaml

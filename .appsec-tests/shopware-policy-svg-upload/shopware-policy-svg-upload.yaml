@@ -1,0 +1,50 @@
+id: shopware-policy-svg-upload
+info:
+  name: 'Shopware regression: policy-svg-upload'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3)
+http:
+- raw:
+  - |
+    POST /api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=SVG HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: image/svg+xml
+
+    <svg/>
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=png HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: image/png
+
+    PNG
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: image/svg+xml
+
+    <svg/>
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

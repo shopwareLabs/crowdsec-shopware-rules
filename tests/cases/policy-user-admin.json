@@ -1,0 +1,72 @@
+[
+  {
+    "name": "field-write",
+    "method": "POST",
+    "uri": "/api/user",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"admin\":true}",
+    "blocked": true
+  },
+  {
+    "name": "normal-write",
+    "method": "POST",
+    "uri": "/api/user",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"firstName\":\"Alice\"}",
+    "blocked": false
+  },
+  {
+    "name": "unrelated-entity",
+    "method": "POST",
+    "uri": "/api/product",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"admin\":true}",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"admin\":true}",
+    "blocked": false
+  },
+  {
+    "name": "form-field",
+    "method": "POST",
+    "uri": "/api/user",
+    "body": "admin=1",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "blocked": true
+  },
+  {
+    "name": "empty-json-array-known-gap",
+    "method": "POST",
+    "uri": "/api/user",
+    "body": "{\"admin\": []}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": false
+  },
+  {
+    "name": "multipart-field",
+    "method": "POST",
+    "uri": "/api/user",
+    "body": "--testboundary\r\nContent-Disposition: form-data; name=\"admin\"\r\n\r\n1\r\n--testboundary--\r\n",
+    "headers": {
+      "Content-Type": "multipart/form-data; boundary=testboundary"
+    },
+    "blocked": true
+  }
+]

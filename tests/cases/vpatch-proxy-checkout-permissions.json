@@ -1,0 +1,82 @@
+[
+  {
+    "name": "skip-recalculation",
+    "method": "PATCH",
+    "uri": "/api/_proxy/switch-customer",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"salesChannelId\":\"0123456789abcdef0123456789abcdef\",\"customerId\":\"0123456789abcdef0123456789abcdef\",\"permissions\":[\"skipProductRecalculation\"]}",
+    "blocked": true
+  },
+  {
+    "name": "mixed-permissions",
+    "method": "PATCH",
+    "uri": "/api/_proxy/switch-customer",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"salesChannelId\":\"a\",\"customerId\":\"b\",\"permissions\":[\"allowProductPriceOverwrites\",\"allowProductLabelOverwrites\"]}",
+    "blocked": true
+  },
+  {
+    "name": "object-permissions",
+    "method": "PATCH",
+    "uri": "/api/_proxy/switch-customer",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"salesChannelId\":\"a\",\"customerId\":\"b\",\"permissions\":{\"x\":\"skipProductStockValidation\"}}",
+    "blocked": true
+  },
+  {
+    "name": "form-permissions",
+    "method": "PATCH",
+    "uri": "/api/_proxy/switch-customer",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "salesChannelId=a&customerId=b&permissions%5B%5D=keepInactiveProduct",
+    "blocked": true
+  },
+  {
+    "name": "supported-permission",
+    "method": "PATCH",
+    "uri": "/api/_proxy/switch-customer",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"salesChannelId\":\"a\",\"customerId\":\"b\",\"permissions\":[\"allowProductPriceOverwrites\"]}",
+    "blocked": false
+  },
+  {
+    "name": "no-permissions",
+    "method": "PATCH",
+    "uri": "/api/_proxy/switch-customer",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"salesChannelId\":\"a\",\"customerId\":\"b\"}",
+    "blocked": false
+  },
+  {
+    "name": "other-field-with-permission-name",
+    "method": "PATCH",
+    "uri": "/api/_proxy/switch-customer",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"salesChannelId\":\"a\",\"customerId\":\"skipProductRecalculation\"}",
+    "blocked": false
+  },
+  {
+    "name": "other-route",
+    "method": "POST",
+    "uri": "/api/_proxy/store-api/0123456789abcdef0123456789abcdef/checkout/cart",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"permissions\":[\"skipProductRecalculation\"]}",
+    "blocked": false
+  }
+]

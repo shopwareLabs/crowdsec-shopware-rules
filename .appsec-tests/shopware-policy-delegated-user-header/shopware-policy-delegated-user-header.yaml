@@ -1,0 +1,63 @@
+id: shopware-policy-delegated-user-header
+info:
+  name: 'Shopware regression: policy-delegated-user-header'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4)
+http:
+- raw:
+  - |+
+    GET /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    sw-app-user-id: 0123456789abcdef0123456789abcdef
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Sw-App-User-Id: 0123456789abcdef0123456789abcdef
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /store-api/context HTTP/1.1
+    Host: {{Hostname}}
+    sw-app-user-id: 0123456789abcdef0123456789abcdef
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

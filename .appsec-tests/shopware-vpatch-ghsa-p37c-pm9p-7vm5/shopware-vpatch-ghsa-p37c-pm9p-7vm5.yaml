@@ -1,0 +1,163 @@
+id: shopware-vpatch-ghsa-p37c-pm9p-7vm5
+info:
+  name: 'Shopware regression: vpatch-ghsa-p37c-pm9p-7vm5'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11)
+http:
+- raw:
+  - |
+    POST /store-api/product/0123456789abcdef0123456789abcdef/reviews HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"aggregations":[{"name":"bad\nname","type":"count","field":"id"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/product/0123456789abcdef0123456789abcdef/reviews HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"aggregations":[{"name":"review-count","type":"count","field":"id"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /store-api/product/0123456789abcdef0123456789abcdef/reviews HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"name":"line\nbreak"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /store-api/product/0123456789abcdef0123456789abcdef/reviews?aggregations[0][name]=bad%0Aname HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/product/0123456789abcdef0123456789abcdef/reviews HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"aggregations":[{"name":"ok","aggregation":{"name":"bad\u0085name"}}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"aggregations":[{"name":"bad\nname","type":"count","field":"id"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /store-api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"associations": {"children": {"aggregations": [{"name": "bad\nname"}]}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /store-api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    aggregations[0][name]=bad%00name
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"aggregat\u0069ons":[{"name":"bad\u000aname"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"aggregations": [{"name": "Gr\u00f6\u00dfe-\u5c3a\u5bf8"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

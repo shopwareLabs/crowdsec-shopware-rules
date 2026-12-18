@@ -1,0 +1,30 @@
+name: shopware/vpatch-proxy-checkout-permissions
+description: Shopware unsupported checkout permissions on admin customer switch
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/_proxy/switch-customer/?$
+  - zones:
+    - BODY_ARGS
+    variables:
+    - /^json\.permissions(?:\.|$)/
+    - /^permissions(?:\[|$)/
+    transform:
+    - lowercase
+    - trim
+    match:
+      type: regex
+      value: ^(?:skipcartpersistence|persist-cart-errors|allowproductlabeloverwrites|skipproductrecalculation|skipproductstockvalidation|keepinactiveproduct|skipdeliverypricerecalculation|skipdeliverytaxrecalculation|skippromotion|skipautomaticpromotions|pinmanualpromotions|pinautomaticpromotions|automaticpromotiondeletionnotices|skipprimaryorderids|keepordertransaction)$
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware unsupported checkout permissions on admin customer switch

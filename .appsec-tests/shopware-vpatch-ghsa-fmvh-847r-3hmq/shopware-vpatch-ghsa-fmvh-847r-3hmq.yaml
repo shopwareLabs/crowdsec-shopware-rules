@@ -1,0 +1,64 @@
+id: shopware-vpatch-ghsa-fmvh-847r-3hmq
+info:
+  name: 'Shopware regression: vpatch-ghsa-fmvh-847r-3hmq'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4)
+http:
+- raw:
+  - |
+    POST /store-api/product-listing/test HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"filter":[{"type":"equals","field":"product.customextensions.foo","value":"x"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/product-listing/test HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"filter":[{"type":"equals","field":"product.extensions.foo","value":"x"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/search/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"sort":[{"field":"product.name","order":"ASC"}]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"field":"product.customextensions.foo"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

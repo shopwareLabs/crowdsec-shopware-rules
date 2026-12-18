@@ -1,0 +1,52 @@
+[
+  {
+    "name": "get-cancel",
+    "method": "GET",
+    "uri": "/store-api/subscription/0123456789abcdef0123456789abcdef/cancel",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "head-pause",
+    "method": "HEAD",
+    "uri": "/account/subscription/0123456789abcdef0123456789abcdef/pause",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "post-cancel",
+    "method": "POST",
+    "uri": "/store-api/subscription/0123456789abcdef0123456789abcdef/cancel",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "read",
+    "method": "GET",
+    "uri": "/store-api/subscription/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "GET",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": false
+  }
+]

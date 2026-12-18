@@ -1,0 +1,63 @@
+id: shopware-policy-presigned-media-upload
+info:
+  name: 'Shopware regression: policy-presigned-media-upload'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4)
+http:
+- raw:
+  - |
+    POST /api/_action/media/presign-upload HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"fileName":"image.png"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/media/0123456789abcdef0123456789abcdef/finalize-upload HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /api/_action/media/presign-upload HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/media/0123456789abcdef0123456789abcdef/upload HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/octet-stream
+
+    data
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

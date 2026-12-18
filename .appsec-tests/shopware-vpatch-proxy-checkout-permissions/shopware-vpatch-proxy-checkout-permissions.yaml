@@ -1,0 +1,120 @@
+id: shopware-vpatch-proxy-checkout-permissions
+info:
+  name: 'Shopware regression: vpatch-proxy-checkout-permissions'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8)
+http:
+- raw:
+  - |
+    PATCH /api/_proxy/switch-customer HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"salesChannelId":"0123456789abcdef0123456789abcdef","customerId":"0123456789abcdef0123456789abcdef","permissions":["skipProductRecalculation"]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_proxy/switch-customer HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"salesChannelId":"a","customerId":"b","permissions":["allowProductPriceOverwrites","allowProductLabelOverwrites"]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_proxy/switch-customer HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"salesChannelId":"a","customerId":"b","permissions":{"x":"skipProductStockValidation"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_proxy/switch-customer HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    salesChannelId=a&customerId=b&permissions%5B%5D=keepInactiveProduct
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_proxy/switch-customer HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"salesChannelId":"a","customerId":"b","permissions":["allowProductPriceOverwrites"]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/_proxy/switch-customer HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"salesChannelId":"a","customerId":"b"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/_proxy/switch-customer HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"salesChannelId":"a","customerId":"skipProductRecalculation"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_proxy/store-api/0123456789abcdef0123456789abcdef/checkout/cart HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"permissions":["skipProductRecalculation"]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

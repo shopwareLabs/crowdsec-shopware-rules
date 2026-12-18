@@ -1,0 +1,92 @@
+id: shopware-policy-document-comment-markup
+info:
+  name: 'Shopware regression: policy-document-comment-markup'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6)
+http:
+- raw:
+  - |
+    POST /api/_action/order/document HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"config":{"documentComment":"<img src=http://127.0.0.1/>"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/order/document HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"config":{"documentComment":"Thank you"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"description":"<p>Text</p>"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"config":{"documentComment":"<img src=http://127.0.0.1/>"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/order/document HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"config":{"documentComment":"\u003cimg src=http://127.0.0.1/\u003e"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/order/document HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    config[documentComment]=%3Cimg%3E
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403

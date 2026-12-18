@@ -1,0 +1,33 @@
+name: shopware/policy-document-comment-markup
+description: Shopware restrict document comment markup
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api(?:/|$)
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^(?:POST|PATCH|PUT)$
+  - zones:
+    - BODY_ARGS
+    - ARGS
+    variables:
+    - /(?i)(?:^json\.|\.)documentComment$/
+    - /(?i)(?:^|\[)documentComment\]?$/
+    match:
+      type: regex
+      value: <
+labels:
+  type: exploit
+  service: http
+  confidence: 1
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware restrict document comment markup

@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/vpatch-user-access-key-owner.yaml
+nuclei_template: shopware-vpatch-user-access-key-owner.yaml

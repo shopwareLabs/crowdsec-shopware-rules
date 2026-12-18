@@ -1,0 +1,316 @@
+id: shopware-vpatch-ghsa-r73g-j67f-wc4x
+info:
+  name: 'Shopware regression: vpatch-ghsa-r73g-j67f-wc4x'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11) && http(12) && http(13) && http(14) && http(15) && http(16) && http(17) && http(18)
+  && http(19) && http(20) && http(21) && http(22)
+http:
+- raw:
+  - |
+    POST /api/user-recovery HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"userId":"0123456789abcdef0123456789abcdef","hash":"chosen"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-recovery/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"hash":"chosen"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    DELETE /api/user-recovery/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/user%2drecovery HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"userId":"0123456789abcdef0123456789abcdef","hash":"chosen"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/clone/user-recovery/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"overwrites":{"userId":"0123456789abcdef0123456789abcdef","hash":"chosen"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"user_recovery","payload":[{"userId":"0123456789abcdef0123456789abcdef","hash":"chosen"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"op":{"action":"upsert","entity":"user_recovery","payload":[{"userId":"0123456789abcdef0123456789abcdef","hash":"chosen"}]}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action": "upsert", "entity": "user\u005frecovery", "payload": [{"userId": "0123456789abcdef0123456789abcdef", "hash": "chosen"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"recoveryUser":{"id":"0123456789abcdef0123456789abcdef"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"recovery\u0055ser":{"userId":"0123456789abcdef0123456789abcdef"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/user/0123456789abcdef0123456789abcdef/recovery-user HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"id":"0123456789abcdef0123456789abcdef"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"user","payload":[{"id":"0123456789abcdef0123456789abcdef","recoveryUser":{"id":"0123456789abcdef0123456789abcdef"}}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data":{"attributes":{"recoveryUser":{"id":"0123456789abcdef0123456789abcdef"}}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/user/user-recovery HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"email":"admin@example.test"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/_action/user/user-recovery/password HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"hash":"token","password":"p","passwordConfirm":"p"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/user/user-recovery/token/check HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"token":"token"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /api/user-recovery/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"customer_recovery","payload":[{"userId":"0123456789abcdef0123456789abcdef","hash":"chosen"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"product","payload":[{"name":"user_recovery"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"firstName":"recoveryUser"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/customer/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"recoveryCustomer":{"id":"0123456789abcdef0123456789abcdef"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data": {"attributes": {"name": "recoveryUser"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

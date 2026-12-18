@@ -1,0 +1,29 @@
+name: shopware/vpatch-ghsa-p37c-pm9p-7vm5
+description: Shopware aggregation name control characters
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/(?:store-api|api)(?:/|$)
+  - zones:
+    - BODY_ARGS
+    - ARGS
+    variables:
+    - /(?:^json\.|\.)aggregations\..*\.name$/
+    - /^aggregations\[.*\]\[name\]$/
+    - /^associations\[.*\]\[aggregations\]\[.*\]\[name\]$/
+    match:
+      type: regex
+      value: '\p{Cc}'
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware aggregation name control characters

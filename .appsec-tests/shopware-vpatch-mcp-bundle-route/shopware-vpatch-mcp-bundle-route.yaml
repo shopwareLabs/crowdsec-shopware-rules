@@ -1,0 +1,102 @@
+id: shopware-vpatch-mcp-bundle-route
+info:
+  name: 'Shopware regression: vpatch-mcp-bundle-route'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7)
+http:
+- raw:
+  - |
+    POST /mcp HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"jsonrpc":"2.0","id":1,"method":"tools/list"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /mcp/ HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /MCP HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"jsonrpc":"2.0","id":1,"method":"tools/list"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /mcp/sse HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /mcp-adapter-cable HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /account HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/search/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"limit":1}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

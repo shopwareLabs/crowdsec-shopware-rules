@@ -1,0 +1,24 @@
+name: shopware/vpatch-ghsa-p589-2ff8-3wfw
+description: Shopware user and integration cloning
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/_action/clone/(?:user|integration)/[^/]+/?$
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^POST$
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware user and integration cloning

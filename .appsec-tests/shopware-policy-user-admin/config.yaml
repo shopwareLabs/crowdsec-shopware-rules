@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/policy-user-admin.yaml
+nuclei_template: shopware-policy-user-admin.yaml

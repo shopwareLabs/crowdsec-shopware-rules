@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/vpatch-ghsa-fmvh-847r-3hmq.yaml
+nuclei_template: shopware-vpatch-ghsa-fmvh-847r-3hmq.yaml

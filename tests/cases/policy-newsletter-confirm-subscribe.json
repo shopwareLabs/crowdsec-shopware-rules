@@ -1,0 +1,72 @@
+[
+  {
+    "name": "direct-confirm",
+    "method": "POST",
+    "uri": "/store-api/newsletter/subscribe",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"option\":\"confirmSubscribe\"}",
+    "blocked": true
+  },
+  {
+    "name": "form-confirm",
+    "method": "POST",
+    "uri": "/newsletter-subscribe",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "option=confirmSubscribe",
+    "blocked": true
+  },
+  {
+    "name": "subscribe",
+    "method": "POST",
+    "uri": "/store-api/newsletter/subscribe",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"option\":\"subscribe\"}",
+    "blocked": false
+  },
+  {
+    "name": "confirmation-route",
+    "method": "POST",
+    "uri": "/store-api/newsletter/confirm",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"option\":\"confirmSubscribe\"}",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"option\":\"confirmSubscribe\"}",
+    "blocked": false
+  },
+  {
+    "name": "query-confirm",
+    "method": "GET",
+    "uri": "/newsletter-subscribe?option=confirmSubscribe",
+    "body": "",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  },
+  {
+    "name": "json-escaped-option",
+    "method": "POST",
+    "uri": "/store-api/newsletter/subscribe",
+    "body": "{\"option\":\"confirm\\u0053ubscribe\"}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  }
+]

@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/vpatch-proxy-checkout-permissions.yaml
+nuclei_template: shopware-vpatch-proxy-checkout-permissions.yaml

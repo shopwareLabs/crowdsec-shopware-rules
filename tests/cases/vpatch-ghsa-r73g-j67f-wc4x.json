@@ -1,0 +1,218 @@
+[
+  {
+    "name": "create",
+    "method": "POST",
+    "uri": "/api/user-recovery",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\",\"hash\":\"chosen\"}",
+    "blocked": true
+  },
+  {
+    "name": "update",
+    "method": "PATCH",
+    "uri": "/api/user-recovery/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"hash\":\"chosen\"}",
+    "blocked": true
+  },
+  {
+    "name": "delete",
+    "method": "DELETE",
+    "uri": "/api/user-recovery/0123456789abcdef0123456789abcdef",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "encoded-path",
+    "method": "POST",
+    "uri": "/api/user%2drecovery",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\",\"hash\":\"chosen\"}",
+    "blocked": true
+  },
+  {
+    "name": "clone-with-overwrites",
+    "method": "POST",
+    "uri": "/api/_action/clone/user-recovery/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"overwrites\":{\"userId\":\"0123456789abcdef0123456789abcdef\",\"hash\":\"chosen\"}}",
+    "blocked": true
+  },
+  {
+    "name": "sync-list",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"user_recovery\",\"payload\":[{\"userId\":\"0123456789abcdef0123456789abcdef\",\"hash\":\"chosen\"}]}]",
+    "blocked": true
+  },
+  {
+    "name": "sync-keyed",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"op\":{\"action\":\"upsert\",\"entity\":\"user_recovery\",\"payload\":[{\"userId\":\"0123456789abcdef0123456789abcdef\",\"hash\":\"chosen\"}]}}",
+    "blocked": true
+  },
+  {
+    "name": "sync-escaped-entity",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\": \"upsert\", \"entity\": \"user\\u005frecovery\", \"payload\": [{\"userId\": \"0123456789abcdef0123456789abcdef\", \"hash\": \"chosen\"}]}]",
+    "blocked": true
+  },
+  {
+    "name": "nested-user-payload",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"recoveryUser\":{\"id\":\"0123456789abcdef0123456789abcdef\"}}",
+    "blocked": true
+  },
+  {
+    "name": "nested-user-payload-escaped",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"recovery\\u0055ser\":{\"userId\":\"0123456789abcdef0123456789abcdef\"}}",
+    "blocked": true
+  },
+  {
+    "name": "nested-user-path",
+    "method": "POST",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef/recovery-user",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"id\":\"0123456789abcdef0123456789abcdef\"}",
+    "blocked": true
+  },
+  {
+    "name": "sync-user-nested",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"user\",\"payload\":[{\"id\":\"0123456789abcdef0123456789abcdef\",\"recoveryUser\":{\"id\":\"0123456789abcdef0123456789abcdef\"}}]}]",
+    "blocked": true
+  },
+  {
+    "name": "nested-user-json-api",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\":{\"attributes\":{\"recoveryUser\":{\"id\":\"0123456789abcdef0123456789abcdef\"}}}}",
+    "blocked": true
+  },
+  {
+    "name": "official-recovery-request",
+    "method": "POST",
+    "uri": "/api/_action/user/user-recovery",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"email\":\"admin@example.test\"}",
+    "blocked": false
+  },
+  {
+    "name": "official-password-reset",
+    "method": "PATCH",
+    "uri": "/api/_action/user/user-recovery/password",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"hash\":\"token\",\"password\":\"p\",\"passwordConfirm\":\"p\"}",
+    "blocked": false
+  },
+  {
+    "name": "official-token-check",
+    "method": "POST",
+    "uri": "/api/_action/user/user-recovery/token/check",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"token\":\"token\"}",
+    "blocked": false
+  },
+  {
+    "name": "read",
+    "method": "GET",
+    "uri": "/api/user-recovery/0123456789abcdef0123456789abcdef",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "sync-customer-recovery",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"customer_recovery\",\"payload\":[{\"userId\":\"0123456789abcdef0123456789abcdef\",\"hash\":\"chosen\"}]}]",
+    "blocked": false
+  },
+  {
+    "name": "sync-value-outside-entity",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"product\",\"payload\":[{\"name\":\"user_recovery\"}]}]",
+    "blocked": false
+  },
+  {
+    "name": "user-write-without-recovery",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"firstName\":\"recoveryUser\"}",
+    "blocked": false
+  },
+  {
+    "name": "customer-recovery-nested",
+    "method": "PATCH",
+    "uri": "/api/customer/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"recoveryCustomer\":{\"id\":\"0123456789abcdef0123456789abcdef\"}}",
+    "blocked": false
+  },
+  {
+    "name": "json-api-other-entity",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\": {\"attributes\": {\"name\": \"recoveryUser\"}}}",
+    "blocked": false
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "object",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\":\"O:8:\\\"stdClass\\\":0:{}\"}",
+    "blocked": true
+  },
+  {
+    "name": "custom-serialized-object",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\":\"C:11:\\\"ArrayObject\\\":0:{}\"}",
+    "blocked": true
+  },
+  {
+    "name": "object-in-array",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\":\"a:1:{i:0;O:8:\\\"stdClass\\\":0:{}}\"}",
+    "blocked": true
+  },
+  {
+    "name": "object-after-newline-in-array",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\":\"a:2:{i:0;s:1:\\\"\\n\\\";i:1;O:8:\\\"stdClass\\\":0:{}}\"}",
+    "blocked": true
+  },
+  {
+    "name": "escaped-key-and-value",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"mess\\u0061ge\":\"\\u004f:8:\\\"stdClass\\\":0:{}\"}",
+    "blocked": true
+  },
+  {
+    "name": "form",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "message=O%3A8%3A%22stdClass%22%3A0%3A%7B%7D",
+    "blocked": true
+  },
+  {
+    "name": "form-leading-space-key",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "+message=O%3A8%3A%22stdClass%22%3A0%3A%7B%7D",
+    "blocked": true
+  },
+  {
+    "name": "plain-message",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\":\"Order O:12 is ready\"}",
+    "blocked": false
+  },
+  {
+    "name": "serialized-scalars",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\":\"a:1:{i:0;s:3:\\\"abc\\\";}\"}",
+    "blocked": false
+  },
+  {
+    "name": "object-in-other-key",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"payload\":\"O:8:\\\"stdClass\\\":0:{}\"}",
+    "blocked": false
+  },
+  {
+    "name": "object-in-nested-message",
+    "method": "POST",
+    "uri": "/api/_action/trigger-event/swag.before.open_the_doors",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"data\":{\"message\":\"O:8:\\\"stdClass\\\":0:{}\"}}",
+    "blocked": false
+  },
+  {
+    "name": "other-route",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"message\":\"O:8:\\\"stdClass\\\":0:{}\"}",
+    "blocked": false
+  }
+]

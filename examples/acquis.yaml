@@ -1,0 +1,10 @@
+# Merge into an existing AppSec acquisition instead of binding this port twice.
+# Requires an AppSec-capable proxy/bouncer and the standard body processors.
+source: appsec
+listen_addr: 127.0.0.1:7422
+appsec_configs:
+  - crowdsecurity/appsec-default
+  - shopware/targeted
+  # Do not enable the full containment profile without reviewing feature impact.
+labels:
+  type: appsec

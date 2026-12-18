@@ -1,0 +1,204 @@
+id: shopware-vpatch-store-api-uri
+info:
+  name: 'Shopware regression: vpatch-store-api-uri'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11) && http(12) && http(13) && http(14)
+http:
+- raw:
+  - |
+    POST /api/_action/system-config HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"core.store.apiUri":"https://evil.example"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/system-config/batch HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"null":{"core.store.apiUri":"https://evil.example"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/system-config/batch HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"null":{"core.store.api\u0055ri":"https://evil.example"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/system-config HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"configurationKey":"core.store.apiUri","configurationValue":{"_value":"https://evil.example"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"system_config","payload":[{"configurationKey":"core.store.apiUri","configurationValue":{"_value":"https://evil.example"}}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/system-config HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data":{"type":"system_config","attributes":{"configurationKey":"core.store.apiUri","configurationValue":{"_value":"https://evil.example"}}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/system-config/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data":{"attributes":{"configurationValue":{"_value":"https://evil.example"}}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/system-config/batch HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"null":{"core.basicInformation.shopName":"Demo"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/system-config HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"core.store.apiUriLegacy":"x"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /api/_action/system-config?domain=core.store HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"product","payload":[{"name":"core.store.apiUri docs"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data":{"attributes":{"name":"core.store.apiUri"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/system-config/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"configurationValue":{"_value":"https://evil.example"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"system_config","payload":[{"id":"0123456789abcdef0123456789abcdef","configurationValue":{"_value":"https://evil.example"}}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

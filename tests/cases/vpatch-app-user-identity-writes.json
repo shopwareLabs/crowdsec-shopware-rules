@@ -1,0 +1,110 @@
+[
+  {
+    "name": "patch-user",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json",
+      "sw-app-user-id": "0123456789abcdef0123456789abcdef"
+    },
+    "body": "{\"email\":\"attacker@example.test\"}",
+    "blocked": true
+  },
+  {
+    "name": "create-access-key",
+    "method": "POST",
+    "uri": "/api/user-access-key",
+    "headers": {
+      "Content-Type": "application/json",
+      "SW-App-User-Id": "0123456789abcdef0123456789abcdef"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\",\"accessKey\":\"SWUAX\",\"secretAccessKey\":\"s\"}",
+    "blocked": true
+  },
+  {
+    "name": "user-access-keys-association",
+    "method": "POST",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef/access-keys",
+    "headers": {
+      "Content-Type": "application/json",
+      "sw-app-user-id": "a"
+    },
+    "body": "{\"accessKey\":\"SWUAX\"}",
+    "blocked": true
+  },
+  {
+    "name": "sync-access-key",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json",
+      "sw-app-user-id": "a"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"user_access_key\",\"payload\":[{\"userId\":\"a\"}]}]",
+    "blocked": true
+  },
+  {
+    "name": "sync-user-keyed",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json",
+      "sw-app-user-id": "a"
+    },
+    "body": "{\"op\":{\"action\":\"upsert\",\"entity\":\"user\",\"payload\":[{\"id\":\"a\"}]}}",
+    "blocked": true
+  },
+  {
+    "name": "user-write-without-header",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"firstName\":\"Ada\"}",
+    "blocked": false
+  },
+  {
+    "name": "read-user-with-header",
+    "method": "GET",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "sw-app-user-id": "a"
+    },
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "product-write-with-header",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json",
+      "sw-app-user-id": "a"
+    },
+    "body": "{\"stock\":1}",
+    "blocked": false
+  },
+  {
+    "name": "sync-product-with-header",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json",
+      "sw-app-user-id": "a"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"product\",\"payload\":[{\"id\":\"a\"}]}]",
+    "blocked": false
+  },
+  {
+    "name": "user-config-with-header",
+    "method": "POST",
+    "uri": "/api/_info/config-me",
+    "headers": {
+      "Content-Type": "application/json",
+      "sw-app-user-id": "a"
+    },
+    "body": "{\"key\":\"value\"}",
+    "blocked": false
+  }
+]

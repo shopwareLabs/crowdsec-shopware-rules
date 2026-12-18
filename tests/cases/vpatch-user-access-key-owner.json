@@ -1,0 +1,142 @@
+[
+  {
+    "name": "patch-user-id",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\"}",
+    "blocked": true
+  },
+  {
+    "name": "patch-user-id-escaped",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"user\\u0049d\":\"a\"}",
+    "blocked": true
+  },
+  {
+    "name": "patch-nested-user",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"user\":{\"id\":\"0123456789abcdef0123456789abcdef\"}}",
+    "blocked": true
+  },
+  {
+    "name": "patch-association-path",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef/access-keys/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\"}",
+    "blocked": true
+  },
+  {
+    "name": "patch-json-api-attributes",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\":{\"attributes\":{\"userId\":\"0123456789abcdef0123456789abcdef\"}}}",
+    "blocked": true
+  },
+  {
+    "name": "patch-json-api-relationship",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\":{\"relationships\":{\"user\":{\"data\":{\"type\":\"user\",\"id\":\"0123456789abcdef0123456789abcdef\"}}}}}",
+    "blocked": true
+  },
+  {
+    "name": "patch-form",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "userId=0123456789abcdef0123456789abcdef",
+    "blocked": true
+  },
+  {
+    "name": "patch-form-nested",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "user%5Bid%5D=0123456789abcdef0123456789abcdef",
+    "blocked": true
+  },
+  {
+    "name": "patch-json-api-secret-only",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json; charset=utf-8"
+    },
+    "body": "{\"data\":{\"attributes\":{\"secretAccessKey\":\"x\"}}}",
+    "blocked": true
+  },
+  {
+    "name": "rotate-secret",
+    "method": "PATCH",
+    "uri": "/api/user-access-key/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"secretAccessKey\":\"s\"}",
+    "blocked": false
+  },
+  {
+    "name": "create-own-key",
+    "method": "POST",
+    "uri": "/api/user-access-key",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\",\"accessKey\":\"SWUAX\",\"secretAccessKey\":\"s\"}",
+    "blocked": false
+  },
+  {
+    "name": "patch-other-entity",
+    "method": "PATCH",
+    "uri": "/api/media/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\"}",
+    "blocked": false
+  },
+  {
+    "name": "known-gap-sync-upsert",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"user_access_key\",\"payload\":[{\"id\":\"0123456789abcdef0123456789abcdef\",\"userId\":\"0123456789abcdef0123456789abcdef\"}]}]",
+    "blocked": false
+  },
+  {
+    "name": "json-api-create",
+    "method": "POST",
+    "uri": "/api/user-access-key",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\":{\"attributes\":{\"userId\":\"0123456789abcdef0123456789abcdef\"}}}",
+    "blocked": false
+  }
+]

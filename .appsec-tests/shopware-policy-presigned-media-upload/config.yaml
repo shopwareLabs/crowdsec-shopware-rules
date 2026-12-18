@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/policy-presigned-media-upload.yaml
+nuclei_template: shopware-policy-presigned-media-upload.yaml

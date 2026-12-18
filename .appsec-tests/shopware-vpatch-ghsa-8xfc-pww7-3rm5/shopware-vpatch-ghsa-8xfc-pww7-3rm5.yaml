@@ -1,0 +1,163 @@
+id: shopware-vpatch-ghsa-8xfc-pww7-3rm5
+info:
+  name: 'Shopware regression: vpatch-ghsa-8xfc-pww7-3rm5'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11)
+http:
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia":{"id":"abc","user":{"admin":true}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia":{"fileName":"changed"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia":{"id":"abc"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"firstName":"Alice"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatar\u004dedia":{"user":{"admin":true}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia":{"id":"abc","user":{"admin":true}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia": {"i": "x"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia": {"identity": "x"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia": {"id": {"admin": true}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia": {"user": {}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/_info/me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"avatarMedia": "invalid"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

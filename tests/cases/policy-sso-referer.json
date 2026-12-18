@@ -1,0 +1,34 @@
+[
+  {
+    "name": "referer",
+    "method": "GET",
+    "uri": "/api/oauth/sso/auth",
+    "headers": {
+      "Content-Type": "application/json",
+      "Referer": "https://attacker.invalid/"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "no-referer",
+    "method": "GET",
+    "uri": "/api/oauth/sso/auth",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "GET",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json",
+      "Referer": "https://attacker.invalid/"
+    },
+    "body": "",
+    "blocked": false
+  }
+]

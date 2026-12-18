@@ -1,0 +1,205 @@
+id: shopware-vpatch-user-access-key-owner
+info:
+  name: 'Shopware regression: vpatch-user-access-key-owner'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11) && http(12) && http(13) && http(14)
+http:
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"userId":"0123456789abcdef0123456789abcdef"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"user\u0049d":"a"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"user":{"id":"0123456789abcdef0123456789abcdef"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef/access-keys/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"userId":"0123456789abcdef0123456789abcdef"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data":{"attributes":{"userId":"0123456789abcdef0123456789abcdef"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data":{"relationships":{"user":{"data":{"type":"user","id":"0123456789abcdef0123456789abcdef"}}}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    userId=0123456789abcdef0123456789abcdef
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    user%5Bid%5D=0123456789abcdef0123456789abcdef
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json; charset=utf-8
+
+    {"data":{"attributes":{"secretAccessKey":"x"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user-access-key/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"secretAccessKey":"s"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/user-access-key HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"userId":"0123456789abcdef0123456789abcdef","accessKey":"SWUAX","secretAccessKey":"s"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/media/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"userId":"0123456789abcdef0123456789abcdef"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"user_access_key","payload":[{"id":"0123456789abcdef0123456789abcdef","userId":"0123456789abcdef0123456789abcdef"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/user-access-key HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data":{"attributes":{"userId":"0123456789abcdef0123456789abcdef"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,48 @@
+[
+  {
+    "name": "user-update",
+    "method": "PATCH",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"firstName\":\"Alice\"}",
+    "blocked": true
+  },
+  {
+    "name": "access-key-create",
+    "method": "POST",
+    "uri": "/api/user-access-key",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"userId\":\"0123456789abcdef0123456789abcdef\"}",
+    "blocked": true
+  },
+  {
+    "name": "integration-delete",
+    "method": "DELETE",
+    "uri": "/api/integration/0123456789abcdef0123456789abcdef",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "user-read",
+    "method": "GET",
+    "uri": "/api/user/0123456789abcdef0123456789abcdef",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "product-write",
+    "method": "POST",
+    "uri": "/api/product",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"name\":\"Example\"}",
+    "blocked": false
+  }
+]

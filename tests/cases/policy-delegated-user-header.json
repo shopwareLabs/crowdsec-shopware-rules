@@ -1,0 +1,40 @@
+[
+  {
+    "name": "delegated-api-request",
+    "method": "GET",
+    "uri": "/api/_info/me",
+    "headers": {
+      "sw-app-user-id": "0123456789abcdef0123456789abcdef"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "case-insensitive-header",
+    "method": "GET",
+    "uri": "/api/_info/me",
+    "headers": {
+      "Sw-App-User-Id": "0123456789abcdef0123456789abcdef"
+    },
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "normal-api-request",
+    "method": "GET",
+    "uri": "/api/_info/me",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope",
+    "method": "GET",
+    "uri": "/store-api/context",
+    "headers": {
+      "sw-app-user-id": "0123456789abcdef0123456789abcdef"
+    },
+    "body": "",
+    "blocked": false
+  }
+]

@@ -1,0 +1,22 @@
+# OPT-IN ONLY: these rules disable legitimate functionality too.
+# Prefer copying selected names into a local config rather than enabling this bundle.
+# Review README.md and the request cases before selecting rules.
+name: shopware/containment
+default_remediation: ban
+inband_rules:
+- shopware/policy-acl-role-writes
+- shopware/policy-active-media-upload
+- shopware/policy-admin-identity-writes
+- shopware/policy-delegated-user-header
+- shopware/policy-document-comment-markup
+- shopware/policy-integration-admin
+- shopware/policy-media-external-links
+- shopware/policy-media-file-extension
+- shopware/policy-media-storage-writes
+- shopware/policy-media-url-import
+- shopware/policy-newsletter-confirm-subscribe
+- shopware/policy-presigned-media-upload
+- shopware/policy-product-review-associations
+- shopware/policy-sso-referer
+- shopware/policy-svg-upload
+- shopware/policy-user-admin

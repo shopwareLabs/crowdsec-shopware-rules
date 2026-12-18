@@ -1,0 +1,40 @@
+[
+  {
+    "name": "prepare",
+    "method": "POST",
+    "uri": "/api/_action/media/presign-upload",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"fileName\":\"image.png\"}",
+    "blocked": true
+  },
+  {
+    "name": "finalize",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/finalize-upload",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{}",
+    "blocked": true
+  },
+  {
+    "name": "wrong-method",
+    "method": "GET",
+    "uri": "/api/_action/media/presign-upload",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "ordinary-upload",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/upload",
+    "headers": {
+      "Content-Type": "application/octet-stream"
+    },
+    "body": "data",
+    "blocked": false
+  }
+]

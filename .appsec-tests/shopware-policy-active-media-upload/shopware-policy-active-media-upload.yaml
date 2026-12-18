@@ -1,0 +1,78 @@
+id: shopware-policy-active-media-upload
+info:
+  name: 'Shopware regression: policy-active-media-upload'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5)
+http:
+- raw:
+  - |
+    POST /api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=html HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: text/html
+
+    <script>alert(1)</script>
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/media/presign-upload HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"extension":"HTML","mimeType":"text/html"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/media/presign-upload HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"extension":"png","mimeType":"text/html; charset=utf-8"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=png HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: image/png
+
+    PNG
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated?extension=html HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: text/html
+
+    <p>ok</p>
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

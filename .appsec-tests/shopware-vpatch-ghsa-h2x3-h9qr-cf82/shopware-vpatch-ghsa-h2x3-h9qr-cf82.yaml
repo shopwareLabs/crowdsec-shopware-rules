@@ -1,0 +1,78 @@
+id: shopware-vpatch-ghsa-h2x3-h9qr-cf82
+info:
+  name: 'Shopware regression: vpatch-ghsa-h2x3-h9qr-cf82'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5)
+http:
+- raw:
+  - |+
+    GET /store-api/subscription/0123456789abcdef0123456789abcdef/cancel HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    HEAD /account/subscription/0123456789abcdef0123456789abcdef/pause HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    POST /store-api/subscription/0123456789abcdef0123456789abcdef/cancel HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /store-api/subscription/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

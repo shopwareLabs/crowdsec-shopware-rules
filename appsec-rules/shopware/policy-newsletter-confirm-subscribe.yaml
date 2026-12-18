@@ -1,0 +1,28 @@
+name: shopware/policy-newsletter-confirm-subscribe
+description: Shopware disable direct newsletter confirmation
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/(?:store-api/newsletter/subscribe|newsletter-subscribe|widgets/account/newsletter)/?$
+  - zones:
+    - BODY_ARGS
+    - ARGS
+    variables:
+    - json.option
+    - option
+    match:
+      type: regex
+      value: ^confirmSubscribe$
+labels:
+  type: exploit
+  service: http
+  confidence: 1
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware disable direct newsletter confirmation

@@ -1,0 +1,20 @@
+name: shopware/vpatch-app-asset-scripts
+description: Shopware executable or server configuration files below public app asset directories
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    - lowercase
+    match:
+      type: regex
+      value: ^/(?:bundles|theme)/(?:.*/)?(?:(?:\.htaccess|\.htpasswd|\.user\.ini|web\.config)$|[^/]*\.(?:php[0-9]*|phtml|phps|pht|phtm|phar)(?:[./]|$)|[^/]*\.(?:cgi|fcgi|shtml|shtm|pl|py|rb|sh|asp|aspx|jsp|jspx|cfm|cfc|ashx|asmx|asa|cer|cshtml)(?:/|$))
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware executable or server configuration files below public app asset directories

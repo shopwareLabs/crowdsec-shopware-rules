@@ -1,0 +1,33 @@
+name: shopware/policy-svg-upload
+description: Shopware restrict SVG media uploads
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/_action/media/(?:upload|upload_by_url|[^/]+/upload)/?$
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^POST$
+  - zones:
+    - ARGS
+    variables:
+    - extension
+    transform:
+    - lowercase
+    match:
+      type: regex
+      value: ^svg$
+labels:
+  type: exploit
+  service: http
+  confidence: 1
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware restrict SVG media uploads

@@ -1,0 +1,140 @@
+[
+  {
+    "name": "system-config-save",
+    "method": "POST",
+    "uri": "/api/_action/system-config",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"core.store.apiUri\":\"https://evil.example\"}",
+    "blocked": true
+  },
+  {
+    "name": "system-config-batch",
+    "method": "POST",
+    "uri": "/api/_action/system-config/batch",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"null\":{\"core.store.apiUri\":\"https://evil.example\"}}",
+    "blocked": true
+  },
+  {
+    "name": "system-config-escaped-key",
+    "method": "POST",
+    "uri": "/api/_action/system-config/batch",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"null\":{\"core.store.api\\u0055ri\":\"https://evil.example\"}}",
+    "blocked": true
+  },
+  {
+    "name": "dal-create",
+    "method": "POST",
+    "uri": "/api/system-config",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"configurationKey\":\"core.store.apiUri\",\"configurationValue\":{\"_value\":\"https://evil.example\"}}",
+    "blocked": true
+  },
+  {
+    "name": "sync-upsert",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"system_config\",\"payload\":[{\"configurationKey\":\"core.store.apiUri\",\"configurationValue\":{\"_value\":\"https://evil.example\"}}]}]",
+    "blocked": true
+  },
+  {
+    "name": "json-api-create",
+    "method": "POST",
+    "uri": "/api/system-config",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\":{\"type\":\"system_config\",\"attributes\":{\"configurationKey\":\"core.store.apiUri\",\"configurationValue\":{\"_value\":\"https://evil.example\"}}}}",
+    "blocked": true
+  },
+  {
+    "name": "json-api-update",
+    "method": "PATCH",
+    "uri": "/api/system-config/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\":{\"attributes\":{\"configurationValue\":{\"_value\":\"https://evil.example\"}}}}",
+    "blocked": true
+  },
+  {
+    "name": "other-config-key",
+    "method": "POST",
+    "uri": "/api/_action/system-config/batch",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"null\":{\"core.basicInformation.shopName\":\"Demo\"}}",
+    "blocked": false
+  },
+  {
+    "name": "similar-key",
+    "method": "POST",
+    "uri": "/api/_action/system-config",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"core.store.apiUriLegacy\":\"x\"}",
+    "blocked": false
+  },
+  {
+    "name": "read-config",
+    "method": "GET",
+    "uri": "/api/_action/system-config?domain=core.store",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "sync-other-entity",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"product\",\"payload\":[{\"name\":\"core.store.apiUri docs\"}]}]",
+    "blocked": false
+  },
+  {
+    "name": "json-api-other-entity",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\":{\"attributes\":{\"name\":\"core.store.apiUri\"}}}",
+    "blocked": false
+  },
+  {
+    "name": "update-by-id-known-gap",
+    "method": "PATCH",
+    "uri": "/api/system-config/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"configurationValue\":{\"_value\":\"https://evil.example\"}}",
+    "blocked": false
+  },
+  {
+    "name": "sync-by-id-known-gap",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"system_config\",\"payload\":[{\"id\":\"0123456789abcdef0123456789abcdef\",\"configurationValue\":{\"_value\":\"https://evil.example\"}}]}]",
+    "blocked": false
+  }
+]

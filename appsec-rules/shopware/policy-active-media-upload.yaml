@@ -1,0 +1,58 @@
+name: shopware/policy-active-media-upload
+description: Shopware restrict active media uploads
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/_action/media/(?:upload|upload_by_url|presign-upload|[^/]+/(?:upload|finalize-upload))/?$
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^POST$
+  - zones:
+    - ARGS
+    - BODY_ARGS
+    variables:
+    - extension
+    - json.extension
+    transform:
+    - lowercase
+    match:
+      type: regex
+      value: ^(?:html?|xhtml)$
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/_action/media/(?:presign-upload|[^/]+/finalize-upload)/?$
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^POST$
+  - zones:
+    - BODY_ARGS
+    variables:
+    - json.mimeType
+    transform:
+    - lowercase
+    match:
+      type: regex
+      value: ^(?:text/html|application/xhtml\+xml)(?:;|$)
+labels:
+  type: exploit
+  service: http
+  confidence: 1
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware restrict active media uploads

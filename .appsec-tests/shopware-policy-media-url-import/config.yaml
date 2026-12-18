@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/policy-media-url-import.yaml
+nuclei_template: shopware-policy-media-url-import.yaml

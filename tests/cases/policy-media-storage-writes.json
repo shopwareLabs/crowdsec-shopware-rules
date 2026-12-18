@@ -1,0 +1,52 @@
+[
+  {
+    "name": "media-path",
+    "method": "PATCH",
+    "uri": "/api/media/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"path\":\"../../private\"}",
+    "blocked": true
+  },
+  {
+    "name": "thumbnail-path",
+    "method": "POST",
+    "uri": "/api/media-thumbnail",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"path\":\"thumb/test\"}",
+    "blocked": true
+  },
+  {
+    "name": "media-file-name",
+    "method": "PATCH",
+    "uri": "/api/media/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"fileName\":\"../test\"}",
+    "blocked": true
+  },
+  {
+    "name": "ordinary-media-write",
+    "method": "PATCH",
+    "uri": "/api/media/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"title\":\"Example\"}",
+    "blocked": false
+  },
+  {
+    "name": "other-entity-path",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"path\":\"example\"}",
+    "blocked": false
+  }
+]

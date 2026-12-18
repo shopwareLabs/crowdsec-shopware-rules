@@ -1,0 +1,177 @@
+id: shopware-vpatch-ghsa-qqj6-2rqf-c3fh
+info:
+  name: 'Shopware regression: vpatch-ghsa-qqj6-2rqf-c3fh'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11) && http(12)
+http:
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"message":"O:8:\"stdClass\":0:{}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"message":"C:11:\"ArrayObject\":0:{}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"message":"a:1:{i:0;O:8:\"stdClass\":0:{}}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"message":"a:2:{i:0;s:1:\"\n\";i:1;O:8:\"stdClass\":0:{}}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"mess\u0061ge":"\u004f:8:\"stdClass\":0:{}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    message=O%3A8%3A%22stdClass%22%3A0%3A%7B%7D
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    +message=O%3A8%3A%22stdClass%22%3A0%3A%7B%7D
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"message":"Order O:12 is ready"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"message":"a:1:{i:0;s:3:\"abc\";}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"payload":"O:8:\"stdClass\":0:{}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/trigger-event/swag.before.open_the_doors HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"data":{"message":"O:8:\"stdClass\":0:{}"}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"message":"O:8:\"stdClass\":0:{}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/vpatch-twig-unsafe-methods.yaml
+nuclei_template: shopware-vpatch-twig-unsafe-methods.yaml

@@ -1,0 +1,20 @@
+name: shopware/vpatch-mcp-bundle-route
+description: Shopware unauthenticated MCP bundle HTTP route
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    - lowercase
+    match:
+      type: regex
+      value: ^/mcp(?:/|$)
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware unauthenticated MCP bundle HTTP route

@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/vpatch-ghsa-h2x3-h9qr-cf82.yaml
+nuclei_template: shopware-vpatch-ghsa-h2x3-h9qr-cf82.yaml

@@ -1,0 +1,157 @@
+id: shopware-vpatch-app-user-identity-writes
+info:
+  name: 'Shopware regression: vpatch-app-user-identity-writes'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10)
+http:
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    sw-app-user-id: 0123456789abcdef0123456789abcdef
+
+    {"email":"attacker@example.test"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/user-access-key HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    SW-App-User-Id: 0123456789abcdef0123456789abcdef
+
+    {"userId":"0123456789abcdef0123456789abcdef","accessKey":"SWUAX","secretAccessKey":"s"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/user/0123456789abcdef0123456789abcdef/access-keys HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    sw-app-user-id: a
+
+    {"accessKey":"SWUAX"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    sw-app-user-id: a
+
+    [{"action":"upsert","entity":"user_access_key","payload":[{"userId":"a"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    sw-app-user-id: a
+
+    {"op":{"action":"upsert","entity":"user","payload":[{"id":"a"}]}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"firstName":"Ada"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /api/user/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    sw-app-user-id: a
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    sw-app-user-id: a
+
+    {"stock":1}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    sw-app-user-id: a
+
+    [{"action":"upsert","entity":"product","payload":[{"id":"a"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/_info/config-me HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+    sw-app-user-id: a
+
+    {"key":"value"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "svg",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=SVG",
+    "headers": {
+      "Content-Type": "image/svg+xml"
+    },
+    "body": "<svg/>",
+    "blocked": true
+  },
+  {
+    "name": "png",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=png",
+    "headers": {
+      "Content-Type": "image/png"
+    },
+    "body": "PNG",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "image/svg+xml"
+    },
+    "body": "<svg/>",
+    "blocked": false
+  }
+]

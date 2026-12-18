@@ -1,0 +1,106 @@
+id: shopware-policy-newsletter-confirm-subscribe
+info:
+  name: 'Shopware regression: policy-newsletter-confirm-subscribe'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7)
+http:
+- raw:
+  - |
+    POST /store-api/newsletter/subscribe HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"option":"confirmSubscribe"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /newsletter-subscribe HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    option=confirmSubscribe
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/newsletter/subscribe HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"option":"subscribe"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /store-api/newsletter/confirm HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"option":"confirmSubscribe"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"option":"confirmSubscribe"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /newsletter-subscribe?option=confirmSubscribe HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/newsletter/subscribe HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"option":"confirm\u0053ubscribe"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403

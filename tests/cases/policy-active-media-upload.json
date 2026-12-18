@@ -1,0 +1,52 @@
+[
+  {
+    "name": "html-direct-upload",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=html",
+    "headers": {
+      "Content-Type": "text/html"
+    },
+    "body": "<script>alert(1)</script>",
+    "blocked": true
+  },
+  {
+    "name": "html-presigned-extension",
+    "method": "POST",
+    "uri": "/api/_action/media/presign-upload",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"extension\":\"HTML\",\"mimeType\":\"text/html\"}",
+    "blocked": true
+  },
+  {
+    "name": "html-presigned-mime",
+    "method": "POST",
+    "uri": "/api/_action/media/presign-upload",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"extension\":\"png\",\"mimeType\":\"text/html; charset=utf-8\"}",
+    "blocked": true
+  },
+  {
+    "name": "png-upload",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=png",
+    "headers": {
+      "Content-Type": "image/png"
+    },
+    "body": "PNG",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope",
+    "method": "POST",
+    "uri": "/unrelated?extension=html",
+    "headers": {
+      "Content-Type": "text/html"
+    },
+    "body": "<p>ok</p>",
+    "blocked": false
+  }
+]

@@ -1,0 +1,260 @@
+id: shopware-vpatch-ghsa-6799-2cr5-95f5
+info:
+  name: 'Shopware regression: vpatch-ghsa-6799-2cr5-95f5'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5) && http(6) && http(7) && http(8) && http(9)
+  && http(10) && http(11) && http(12) && http(13) && http(14) && http(15) && http(16) && http(17) && http(18)
+http:
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"<p>{{ render(controller('Shopware\\\\Core\\\\Framework\\\\Api\\\\Controller\\\\InfoController::config')) }}</p>"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentPlain":"{{ render_esi( CONTROLLER ('App::run') ) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"{% set u = fragment_uri(x) %}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/sync HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    [{"action":"upsert","entity":"mail_template","payload":[{"contentHtml":"{{ render('/_fragment?_path=_controller%3Dphpinfo') }}"}]}]
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{% set c = 'App::run' %}{{ render(controller(c)) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data": {"attributes": {"contentHtml": "{{ render(controller('A::b')) }}"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: {b: 1}}.a ~ render(controller(c)) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ '}}' ~ render(controller(c)) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ \"#{render(controller(c))}\" }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: render(controller(c))}.a }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml":"<p>Hello {{ customer.firstName }}, see {{ url('frontend.account.home.page') }}</p>"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"description":"Game controller (wireless)"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |+
+    GET /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /account/profile HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/x-www-form-urlencoded
+
+    firstName=%7B%7Bcontroller(x)%7D%7D
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "Dear {{ customer.firstName }}, your data is processed by the Controller (Art. 4 GDPR)."}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/product/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/vnd.api+json
+
+    {"data": {"attributes": {"name": "x"}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /api/mail-template HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ {a: {b: {c: 1}}}.a ~ render(controller(c)) }}"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    PATCH /api/mail-template/0123456789abcdef0123456789abcdef HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"contentHtml": "{{ 'Hello'|trans }} {{ {a: 1}|length }} it's processed by the 'Controller' (see: Controller (Art. 4))"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

@@ -1,0 +1,4 @@
+appsec-rules:
+- crowdsecurity/base-config
+- ./appsec-rules/shopware/policy-newsletter-confirm-subscribe.yaml
+nuclei_template: shopware-policy-newsletter-confirm-subscribe.yaml

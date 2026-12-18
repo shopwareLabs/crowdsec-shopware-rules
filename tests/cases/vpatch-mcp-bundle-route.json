@@ -1,0 +1,64 @@
+[
+  {
+    "name": "mcp-root",
+    "method": "POST",
+    "uri": "/mcp",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}",
+    "blocked": true
+  },
+  {
+    "name": "mcp-trailing-slash",
+    "method": "GET",
+    "uri": "/mcp/",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "mcp-uppercase",
+    "method": "POST",
+    "uri": "/MCP",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}",
+    "blocked": true
+  },
+  {
+    "name": "mcp-subpath",
+    "method": "GET",
+    "uri": "/mcp/sse",
+    "headers": {},
+    "body": "",
+    "blocked": true
+  },
+  {
+    "name": "similar-seo-url",
+    "method": "GET",
+    "uri": "/mcp-adapter-cable",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "storefront",
+    "method": "GET",
+    "uri": "/account",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "admin-api-path-known-scope",
+    "method": "POST",
+    "uri": "/api/search/product",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"limit\":1}",
+    "blocked": false
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "legacy-import",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/upload",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"url\":\"https://example.org/image.png\"}",
+    "blocked": true
+  },
+  {
+    "name": "v2-import",
+    "method": "POST",
+    "uri": "/api/_action/media/upload_by_url",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"url\":\"https://example.org/image.png\"}",
+    "blocked": true
+  },
+  {
+    "name": "binary-upload",
+    "method": "POST",
+    "uri": "/api/_action/media/0123456789abcdef0123456789abcdef/upload?extension=png",
+    "headers": {
+      "Content-Type": "image/png"
+    },
+    "body": "PNG",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"url\":\"https://example.org/image.png\"}",
+    "blocked": false
+  }
+]

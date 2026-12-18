@@ -1,0 +1,53 @@
+name: shopware/vpatch-app-user-identity-writes
+description: Shopware app-delegated writes to users or access keys
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/(?:user|user-access-key)(?:/|$)
+  - zones:
+    - METHOD
+    match:
+      type: regex
+      value: ^(?:POST|PATCH|PUT|DELETE)$
+  - zones:
+    - HEADERS_NAMES
+    match:
+      type: regex
+      value: (?i)^sw[-_]app[-_]user[-_]id$
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/api/_action/sync/?$
+  - zones:
+    - HEADERS_NAMES
+    match:
+      type: regex
+      value: (?i)^sw[-_]app[-_]user[-_]id$
+  - zones:
+    - BODY_ARGS
+    variables:
+    - /(?:^|\.)entity$/
+    transform:
+    - lowercase
+    - trim
+    match:
+      type: regex
+      value: ^(?:user|user_access_key)$
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware app-delegated writes to users or access keys

@@ -1,0 +1,25 @@
+name: shopware/vpatch-ghsa-fmvh-847r-3hmq
+description: Shopware ambiguous extensions field paths
+rules:
+- and:
+  - zones:
+    - URI
+    transform:
+    - urldecode
+    - normalize_path
+    match:
+      type: regex
+      value: ^/(?:store-api|api)(?:/|$)
+  - zones:
+    - BODY_ARGS
+    - ARGS
+    match:
+      type: regex
+      value: '(?:^|\.)[^.[:space:]]+extensions\.[^.[:space:]]+'
+labels:
+  type: exploit
+  service: http
+  confidence: 2
+  spoofable: 0
+  behavior: http:exploit
+  label: Shopware ambiguous extensions field paths

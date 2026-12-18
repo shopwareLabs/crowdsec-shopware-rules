@@ -1,0 +1,62 @@
+[
+  {
+    "name": "resource-markup",
+    "method": "POST",
+    "uri": "/api/_action/order/document",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"config\":{\"documentComment\":\"<img src=http://127.0.0.1/>\"}}",
+    "blocked": true
+  },
+  {
+    "name": "plain-comment",
+    "method": "POST",
+    "uri": "/api/_action/order/document",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"config\":{\"documentComment\":\"Thank you\"}}",
+    "blocked": false
+  },
+  {
+    "name": "other-html",
+    "method": "POST",
+    "uri": "/api/product",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"description\":\"<p>Text</p>\"}",
+    "blocked": false
+  },
+  {
+    "name": "out-of-scope-path",
+    "method": "POST",
+    "uri": "/unrelated",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"config\":{\"documentComment\":\"<img src=http://127.0.0.1/>\"}}",
+    "blocked": false
+  },
+  {
+    "name": "json-escaped-markup",
+    "method": "POST",
+    "uri": "/api/_action/order/document",
+    "body": "{\"config\":{\"documentComment\":\"\\u003cimg src=http://127.0.0.1/\\u003e\"}}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "blocked": true
+  },
+  {
+    "name": "form-comment",
+    "method": "POST",
+    "uri": "/api/_action/order/document",
+    "body": "config[documentComment]=%3Cimg%3E",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "blocked": true
+  }
+]

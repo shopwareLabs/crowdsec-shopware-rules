@@ -1,0 +1,64 @@
+id: shopware-policy-media-external-links
+info:
+  name: 'Shopware regression: policy-media-external-links'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4)
+http:
+- raw:
+  - |
+    POST /api/_action/media/external-link HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"url":"https://example.org/image.png"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /api/_action/media/0123456789abcdef0123456789abcdef/external-thumbnails HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"thumbnails":[]}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    DELETE /api/_action/media/0123456789abcdef0123456789abcdef/external-thumbnails HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"url":"https://example.org/image.png"}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200

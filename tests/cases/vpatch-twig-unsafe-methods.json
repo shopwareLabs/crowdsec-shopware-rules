@@ -1,0 +1,310 @@
+[
+  {
+    "name": "construct",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{{ context.__construct() }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "invoke-uppercase",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{{ f.__INVOKE('id') }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "closure-fromcallable",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentPlain\":\"{% set c = x.fromCallable('system') %}\"}",
+    "blocked": true
+  },
+  {
+    "name": "iterator-uasort",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{% do items.getIterator().uasort('system') %}\"}",
+    "blocked": true
+  },
+  {
+    "name": "string-replace-matches",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{{ u(s).replaceMatches('/x/', ['system']) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "context-with-permissions",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{{ context.withPermissions({}) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "array-construct",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{{ obj['__construct']() }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "attribute-call",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{{ attribute(obj, '__construct', ['x']) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "unserialize",
+    "method": "POST",
+    "uri": "/api/_action/sync",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "[{\"action\":\"upsert\",\"entity\":\"mail_template\",\"payload\":[{\"contentHtml\":\"{{ it.unserialize(data) }}\"}]}]",
+    "blocked": true
+  },
+  {
+    "name": "closure-call-in-tag",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: 1}.x ~ fn.call(ctx) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "magic-without-parentheses",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ obj.__destruct }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "method-name-in-variable",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{% set m = 'fromCallable' %}{{ attribute(c, m, ['system']) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "attribute-nested-call",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ attribute(foo(c), 'fromCallable', ['system']) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "json-api-mail-template",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\": {\"attributes\": {\"contentHtml\": \"{{ obj.__construct('x') }}\"}}}",
+    "blocked": true
+  },
+  {
+    "name": "json-api-nested-product-export",
+    "method": "PATCH",
+    "uri": "/api/sales-channel/0123456789abcdef0123456789abcdef/product-exports/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\": {\"attributes\": {\"bodyTemplate\": \"{{ x.__construct() }}\"}}}",
+    "blocked": true
+  },
+  {
+    "name": "call-after-nested-hash",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: {b: 1}}.a ~ fn.call(ctx) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "call-after-string-with-tag-end",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ '}}' ~ \\\"%}\\\" ~ fn.call(ctx) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "call-after-escaped-quote-string",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ 'a\\\\'}}' ~ fn.bind(ctx) }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "call-in-string-interpolation",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ \\\"#{fn.call(ctx)}\\\" }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "bind-in-hash-value",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: fn.bind(ctx)}.a }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "call-in-nested-hash-interpolation",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: {b: \\\"#{fn.call(ctx)}\\\"}}.a }}\"}",
+    "blocked": true
+  },
+  {
+    "name": "regular-template",
+    "method": "PATCH",
+    "uri": "/api/mail-template/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{% for item in order.lineItems|sort((a, b) => a.label <=> b.label) %}{{ item.label }}{% endfor %}\"}",
+    "blocked": false
+  },
+  {
+    "name": "javascript-without-twig",
+    "method": "PATCH",
+    "uri": "/api/cms-slot/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"config\":{\"content\":{\"value\":\"<script>fn.call(this)</script>\"}}}",
+    "blocked": false
+  },
+  {
+    "name": "read-request",
+    "method": "GET",
+    "uri": "/api/mail-template",
+    "headers": {},
+    "body": "",
+    "blocked": false
+  },
+  {
+    "name": "store-api-scope",
+    "method": "POST",
+    "uri": "/store-api/account/register",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"firstName\":\"{{ x.__construct() }}\"}",
+    "blocked": false
+  },
+  {
+    "name": "concatenated-name-known-gap",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\":\"{{ attribute(obj, '_' ~ '_construct') }}\"}",
+    "blocked": false
+  },
+  {
+    "name": "javascript-after-twig-variable",
+    "method": "PATCH",
+    "uri": "/api/cms-slot/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"config\": {\"content\": {\"value\": \"<p>Hello {{ customer.firstName }}</p><script>Array.prototype.slice.call(document.querySelectorAll('a')).forEach(function(a){a.onclick=fn.bind(this)})</script>\"}}}",
+    "blocked": false
+  },
+  {
+    "name": "json-api-other-entity",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/vnd.api+json"
+    },
+    "body": "{\"data\": {\"attributes\": {\"name\": \"x\"}}}",
+    "blocked": false
+  },
+  {
+    "name": "call-after-deep-hash-known-gap",
+    "method": "POST",
+    "uri": "/api/mail-template",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"{{ {a: {b: {c: 1}}}.a ~ fn.call(ctx) }}\"}",
+    "blocked": false
+  },
+  {
+    "name": "javascript-after-twig-hash",
+    "method": "PATCH",
+    "uri": "/api/product/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"description\": \"<p>{{ {a: 1}|length }}</p><script>cb.call(this)</script>\"}",
+    "blocked": false
+  },
+  {
+    "name": "javascript-after-twig-string",
+    "method": "PATCH",
+    "uri": "/api/cms-slot/0123456789abcdef0123456789abcdef",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"contentHtml\": \"<a href=\\\"{{ url('frontend.home.page') }}\\\">{{ \\\"home\\\"|trans }}</a><script>$('a').each(function(){ cb.call(this, \\\"x\\\") })</script>\"}",
+    "blocked": false
+  }
+]

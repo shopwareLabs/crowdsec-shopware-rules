@@ -1,0 +1,78 @@
+id: shopware-policy-product-review-associations
+info:
+  name: 'Shopware regression: policy-product-review-associations'
+  author: shopware-rules-contributors
+  severity: info
+  tags: appsec-testing,shopware
+  description: Run only against the disposable hubtest nginx target; not a vulnerability scanner.
+flow: http(1) && http(2) && http(3) && http(4) && http(5)
+http:
+- raw:
+  - |
+    POST /store-api/product/0123456789abcdef0123456789abcdef/reviews HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"associations":{"children":{"associations":{"productReviews":{"limit":10}}}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |+
+    GET /store-api/product/0123456789abcdef0123456789abcdef/reviews?associations[children][associations][productReviews][limit]=10 HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 403
+    internal: true
+- raw:
+  - |
+    POST /store-api/product/0123456789abcdef0123456789abcdef/reviews HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"associations":{"children":{"limit":10}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /unrelated HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"associations":{"children":{"associations":{"productReviews":{"limit":10}}}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
+    internal: true
+- raw:
+  - |
+    POST /store-api/product HTTP/1.1
+    Host: {{Hostname}}
+    Content-Type: application/json
+
+    {"associations": {"children": {"associations": {"productReviews": {}}}}}
+  redirects: false
+  cookie-reuse: false
+  matchers:
+  - type: status
+    status:
+    - 200
